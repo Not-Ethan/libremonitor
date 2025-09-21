@@ -1,0 +1,123 @@
+{
+  "tasks": [
+    {
+      "id": "task-1",
+      "description": "Project setup and configuration with Pydantic settings",
+      "files": [
+        "pyproject.toml",
+        "src/libremonitor/__init__.py",
+        "src/libremonitor/config.py",
+        ".env.example",
+        "tests/__init__.py",
+        "tests/conftest.py"
+      ],
+      "test_file": "tests/unit/test_task_1_config.py",
+      "architecture_file": "architecture/task-1.md"
+    },
+    {
+      "id": "task-2",
+      "description": "Database layer with SQLAlchemy models for sensors, validation, audit",
+      "files": [
+        "src/libremonitor/database/__init__.py",
+        "src/libremonitor/database/connection.py",
+        "src/libremonitor/database/queries.py",
+        "src/libremonitor/models/__init__.py",
+        "src/libremonitor/models/sensor.py",
+        "src/libremonitor/models/validation.py",
+        "src/libremonitor/models/audit.py",
+        "docker-compose.yml"
+      ],
+      "test_file": "tests/unit/test_task_2_database.py",
+      "architecture_file": "architecture/task-2.md"
+    },
+    {
+      "id": "task-3",
+      "description": "MQTT client wrapper and sensor data simulator",
+      "files": [
+        "src/libremonitor/mqtt/__init__.py",
+        "src/libremonitor/mqtt/client.py",
+        "src/libremonitor/mqtt/simulator.py"
+      ],
+      "test_file": "tests/unit/test_task_3_mqtt.py",
+      "architecture_file": "architecture/task-3.md"
+    },
+    {
+      "id": "task-4",
+      "description": "Statistical process control and anomaly detection analytics",
+      "files": [
+        "src/libremonitor/analytics/__init__.py",
+        "src/libremonitor/analytics/spc.py",
+        "src/libremonitor/analytics/anomaly.py"
+      ],
+      "test_file": "tests/unit/test_task_4_analytics.py",
+      "architecture_file": "architecture/task-4.md"
+    },
+    {
+      "id": "task-5",
+      "description": "Security audit logging and data integrity verification",
+      "files": [
+        "src/libremonitor/security/__init__.py",
+        "src/libremonitor/security/audit.py",
+        "src/libremonitor/security/integrity.py",
+        "security/access_control.yml",
+        "security/audit_config.yml"
+      ],
+      "test_file": "tests/unit/test_task_5_security.py",
+      "architecture_file": "architecture/task-5.md"
+    },
+    {
+      "id": "task-6",
+      "description": "IQ/OQ/PQ validation protocol generator",
+      "files": [
+        "src/libremonitor/validation/__init__.py",
+        "src/libremonitor/validation/generator.py",
+        "src/libremonitor/validation/templates/__init__.py",
+        "src/libremonitor/validation/templates/iq_header.md",
+        "src/libremonitor/validation/templates/oq_header.md",
+        "src/libremonitor/validation/templates/pq_header.md",
+        "src/libremonitor/validation/templates/test_case.md"
+      ],
+      "test_file": "tests/unit/test_task_6_validation.py",
+      "architecture_file": "architecture/task-6.md"
+    },
+    {
+      "id": "task-7",
+      "description": "Click CLI with database, MQTT, validation, and report commands",
+      "files": [
+        "src/libremonitor/cli.py"
+      ],
+      "test_file": "tests/unit/test_task_7_cli.py",
+      "architecture_file": "architecture/task-7.md"
+    },
+    {
+      "id": "task-8",
+      "description": "Docker multi-stage build and GitHub Actions CI pipeline",
+      "files": [
+        "Dockerfile",
+        "docker-compose.yml",
+        "mosquitto/config/mosquitto.conf",
+        ".github/workflows/ci.yml"
+      ],
+      "test_file": "tests/unit/test_task_8_docker.py",
+      "architecture_file": "architecture/task-8.md"
+    },
+    {
+      "id": "task-9",
+      "description": "README, architectural decision records, and Terraform configs",
+      "files": [
+        "README.md",
+        "docs/decisions/001-cloud-provider.md",
+        "docs/decisions/002-database-selection.md",
+        "docs/decisions/003-ml-framework.md",
+        "docs/decisions/004-message-queue.md",
+        "docs/decisions/005-compliance-framework.md",
+        "terraform/main.tf",
+        "terraform/variables.tf",
+        "terraform/outputs.tf",
+        "models/anomaly_detection/README.md"
+      ],
+      "test_file": "tests/unit/test_task_9_docs.py",
+      "architecture_file": "architecture/task-9.md"
+    }
+  ]
+}
