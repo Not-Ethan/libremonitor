@@ -1,0 +1,66 @@
+# LibreMonitor Access Control Configuration
+# This file defines role-based access control policies
+
+version: "1.0"
+
+roles:
+  admin:
+    description: "System administrator with full access"
+    permissions:
+      - "sensor:read"
+      - "sensor:write"
+      - "sensor:delete"
+      - "validation:read"
+      - "validation:write"
+      - "validation:approve"
+      - "audit:read"
+      - "config:read"
+      - "config:write"
+      - "user:manage"
+
+  operator:
+    description: "Production operator with monitoring access"
+    permissions:
+      - "sensor:read"
+      - "validation:read"
+      - "audit:read"
+
+  engineer:
+    description: "Quality engineer with validation capabilities"
+    permissions:
+      - "sensor:read"
+      - "sensor:write"
+      - "validation:read"
+      - "validation:write"
+      - "audit:read"
+
+  auditor:
+    description: "Compliance auditor with read-only access"
+    permissions:
+      - "sensor:read"
+      - "validation:read"
+      - "audit:read"
+      - "config:read"
+
+# Permission definitions
+permissions:
+  sensor:read:
+    description: "View sensor data and readings"
+  sensor:write:
+    description: "Create and modify sensors"
+  sensor:delete:
+    description: "Delete sensors and readings"
+  validation:read:
+    description: "View validation records"
+  validation:write:
+    description: "Create and modify validation records"
+  validation:approve:
+    description: "Approve validation protocols"
+  audit:read:
+    description: "View audit trail"
+  config:read:
+    description: "View system configuration"
+  config:write:
+    description: "Modify system configuration"
+  user:manage:
+    description: "Manage user accounts and roles"

@@ -1,0 +1,63 @@
+# LibreMonitor Audit Configuration
+# This file defines audit logging policies
+
+version: "1.0"
+
+# General settings
+settings:
+  enabled: true
+  log_level: "info"  # debug, info, warning, error
+  retention_days: 2555  # ~7 years for FDA compliance
+
+# Events to audit
+audit_events:
+  # Data access
+  sensor_read:
+    enabled: true
+    log_level: "debug"
+  sensor_write:
+    enabled: true
+    log_level: "info"
+  sensor_delete:
+    enabled: true
+    log_level: "warning"
+
+  # Validation activities
+  validation_create:
+    enabled: true
+    log_level: "info"
+  validation_approve:
+    enabled: true
+    log_level: "info"
+  validation_reject:
+    enabled: true
+    log_level: "info"
+
+  # Security events
+  login_success:
+    enabled: true
+    log_level: "info"
+  login_failure:
+    enabled: true
+    log_level: "warning"
+  permission_denied:
+    enabled: true
+    log_level: "warning"
+  integrity_violation:
+    enabled: true
+    log_level: "error"
+
+# Integrity verification
+integrity:
+  enabled: true
+  algorithm: "sha256"
+  verify_on_read: false  # Performance consideration
+  chain_verification: true  # Enable audit log chaining
+
+# Alerting
+alerts:
+  enabled: true
+  integrity_violation:
+    notify: ["admin", "security"]
+  login_failure_threshold: 3
+  login_failure_window_minutes: 15
