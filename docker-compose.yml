@@ -1,0 +1,100 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg15
+    environment:
+      POSTGRES_DB: libremonitor
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - libremonitor
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD", "mosquitto_sub", "-t", "$$SYS/#", "-C", "1", "-i", "healthcheck", "-W", "3"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - libremonitor
+
+  libremonitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+    environment:
+      DATABASE__HOST: postgres
+      DATABASE__PORT: 5432
+      DATABASE__NAME: libremonitor
+      DATABASE__USER: postgres
+      DATABASE__PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      MQTT__BROKER_HOST: mosquitto
+      MQTT__BROKER_PORT: 1883
+    volumes:
+      - validation_docs:/app/docs/validation
+    networks:
+      - libremonitor
+    profiles:
+      - full
+
+  # Development service with source mounted
+  libremonitor-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+    environment:
+      DATABASE__HOST: postgres
+      DATABASE__PORT: 5432
+      DATABASE__NAME: libremonitor
+      DATABASE__USER: postgres
+      DATABASE__PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      MQTT__BROKER_HOST: mosquitto
+      MQTT__BROKER_PORT: 1883
+      DEBUG: "true"
+    volumes:
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+      - validation_docs:/app/docs/validation
+    networks:
+      - libremonitor
+    profiles:
+      - dev
+
+volumes:
+  postgres_data:
+  mosquitto_data:
+  mosquitto_log:
+  validation_docs:
+
+networks:
+  libremonitor:
+    driver: bridge
